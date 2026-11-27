@@ -76,7 +76,7 @@ main{position:relative;z-index:1}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
 .portrait{position:relative;justify-self:end;align-self:end;width:100%;max-width:500px;aspect-ratio:720/1135;margin-bottom:-56px}
 .portrait::before{content:"";position:absolute;inset:14% -6% 18%;border-radius:50%;background:radial-gradient(closest-side,rgba(154,77,255,.30),rgba(255,61,139,.12) 60%,transparent);filter:blur(16px)}
-.portrait canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 1px rgba(255,106,61,.9)) drop-shadow(0 0 14px rgba(255,61,139,.28));-webkit-mask:linear-gradient(180deg,#000 80%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(180deg,#000 80%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.portrait canvas{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 1px rgba(255,243,170,1)) drop-shadow(0 0 .5px rgba(255,243,170,1)) drop-shadow(0 0 14px rgba(255,61,139,.22));-webkit-mask:linear-gradient(180deg,#000 80%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(180deg,#000 80%,transparent),linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
 .tag{position:absolute;font:500 11px var(--mono);color:var(--papel-2);padding:4px 9px;border:1px solid var(--linha);border-radius:6px;background:rgba(10,11,17,.7)}
 .tag.a{left:-2%;top:24%}.tag.b{right:-2%;bottom:22%;color:var(--ciano);border-color:rgba(34,211,238,.35)}
 @media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:104px;min-height:0}.portrait{justify-self:center;max-width:250px;order:-1;margin-bottom:-10px}}
@@ -208,8 +208,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
 </style>
 </head>
 <body>
-
-
 <div class="rain" aria-hidden="true"><pre id="rain"></pre></div>
 
 <nav class="nav" aria-label="Principal">
@@ -477,13 +475,13 @@ const hash=(a,b,c)=>{let h=a*374761393+b*668265263+c*2147483647;h=(h^(h>>>13))*1
 function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=cv.width=Math.round(r.width*dpr);H=cv.height=Math.round(r.height*dpr);cell=Math.max(6,Math.round(7*dpr));cols=Math.ceil(W/cell);rows=Math.ceil(H/cell);
  const o=document.createElement('canvas');o.width=cols;o.height=rows;const oc=o.getContext('2d');oc.drawImage(img,0,0,cols,rows);data=oc.getImageData(0,0,cols,rows).data}
 function frame(t){
- ctx.clearRect(0,0,W,H);ctx.drawImage(img,0,0,W,H);
+ ctx.clearRect(0,0,W,H);ctx.filter='brightness(1.18) contrast(1.15)';ctx.drawImage(img,0,0,W,H);ctx.filter='none';
  const wob=.02*Math.sin(t/1700),tick=(t/140)|0;
  ctx.font=`700 ${cell*1.02}px "JetBrains Mono",ui-monospace,monospace`;ctx.textBaseline='top';
  for(let y=0;y<rows;y++){
   const fy=y/rows,face=fy<.45;
   const glitch=!face&&hash(y,tick,7)<.05?(hash(y,tick,3)-.5)*.12:0;
-  const shape=fy<.45?.69:fy<.6?.69-(fy-.45)/.15*.08:.62;
+  const shape=fy<.45?.54:fy<.6?.54-(fy-.45)/.15*.02:.52;
   const edge=shape+wob+(face?.006:.014)*Math.sin(y*.45+t/500)+glitch;
   for(let x=0;x<cols;x++){
    const k=(y*cols+x)*4;if(data[k+3]<110)continue;
