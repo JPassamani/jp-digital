@@ -82,6 +82,13 @@ main{position:relative;z-index:1}
 @media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:104px;min-height:0}.portrait{justify-self:center;max-width:250px;order:-1;margin-bottom:-10px}}
 
 /* seções */
+/* vídeo no sobre */
+.ab{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:40px;align-items:start}
+.vid{margin:0;position:sticky;top:110px}
+.vid video{display:block;width:100%;aspect-ratio:9/16;border-radius:16px;border:1px solid var(--linha);background:#000;box-shadow:0 0 0 1px rgba(255,61,139,.25),0 24px 60px -20px rgba(154,77,255,.45)}
+.vid figcaption{margin-top:10px;font:400 11.5px/1.5 var(--mono);color:var(--papel-3)}
+.vid figcaption b{color:var(--ciano);font-weight:500}
+@media (max-width:860px){.ab{grid-template-columns:1fr;gap:28px}.vid{position:static;max-width:320px}}
 .sec{display:grid;grid-template-columns:170px minmax(0,1fr);gap:24px;padding-block:96px;border-top:1px solid var(--linha)}
 .lab{position:sticky;top:110px;align-self:start;font:500 13px var(--mono)}
 .lab .n{color:var(--ciano)}
@@ -246,9 +253,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
       <div class="lab"><span class="n">&lt;01/&gt;</span><span class="t">SOBRE</span></div>
       <div>
         <h2 class="scr">Você é o especialista. Eu sou o bastidor.</h2>
-        <div class="body">
+        <div class="ab">
+          <div class="body">
           <p>Há <span class="num" data-count="10">10</span> anos eu trabalho no serviço público, ao lado de professores, instrutores e palestrantes. Vi muita aula excelente ficar presa numa sala, num pendrive ou numa apresentação que só aconteceu uma vez. Quem sabe ensinar já tem um curso. Só falta montar.</p><p>Todo curso que vende tem duas metades. Uma é o conteúdo, e essa só você sabe fazer. A outra é o bastidor: produto, oferta, página, checkout, área de membros e a mensagem que chega ao aluno depois da compra. É nessa metade que muita gente trava.</p><p>Essa metade é minha. São <span class="num" data-count="17">17</span> anos em comunicação e design e <span class="num" data-count="3">3</span> anos em programação, num serviço só: eu monto a sua operação na Hotmart e entrego bonita, testada e funcionando.</p>
           <p>Você me entrega as aulas. Eu devolvo um curso à venda. Se quiser, também edito até <span class="num" data-count="10">10</span> vídeos de até <span class="num" data-count="15">15</span> minutos no padrão de aula.</p>
+        </div>
+          <figure class="vid">
+            <video controls playsinline preload="none" poster="assets/video-poster.jpg" aria-label="Vídeo: por que o seu curso parado no Drive não vende">
+              <source src="assets/video-curso-parado.mp4" type="video/mp4">
+            </video>
+            <figcaption><b>&lt;30s/&gt;</b> Por que o seu curso parado no Drive não vende. Vídeo com o meu avatar, gerado com IA.</figcaption>
+          </figure>
         </div>
         <div class="why">
           <div><h4>VOCÊ FALA COM QUEM FAZ</h4><p>Quem conversa com você é quem configura, desenha e entrega. Sem repasse para terceiros.</p></div>
